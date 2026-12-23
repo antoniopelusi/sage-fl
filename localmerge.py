@@ -11,7 +11,9 @@ training.fl = K    : Local+Merge instead of FedAvg, repeated for seeds 0, 1, 2:
 """
 
 import copy
+import fcntl
 import json
+import os
 import random
 import shutil
 import statistics
@@ -45,7 +47,14 @@ def read_json(path):
 def write_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_atomic(path, json.dumps(value, indent=2, ensure_ascii=False))
+
+
+def write_atomic(path, text):
+    """Never leave a half-written file that a parallel job could read."""
+    temporary = path.with_name(f"{path.name}.tmp{os.getpid()}")
+    temporary.write_text(text, encoding="utf-8")
+    temporary.replace(path)
 
 
 def python(*args):
@@ -103,13 +112,13 @@ def train_client(config, run, previous, force):
         done,
         synthetic,
         synthetic.with_suffix(".csv"),
-        DATA / "datasets" / f"{shard_name}_train.csv",
-        DATA / "datasets" / f"{shard_name}.json",
+        DATA / "datasets" / run / f"{shard_name}_train.csv",
+        DATA / "datasets" / run / f"{shard_name}.json",
     ):
         path.unlink(missing_ok=True)
 
     config_file = WORK / "configs" / f"{run}.json"
-    previous_file = WORK / "previous.json"
+    previous_file = WORK / "previous" / f"{run}.json"
     write_json(config_file, config)
     write_json(previous_file, previous)
     python(ROOT / "localmerge.py", "--client", config_file, previous_file)
@@ -240,6 +249,13 @@ def fmt(value):
 
 def write_report():
     """Rebuild the text report from every finished configuration."""
+    WORK.mkdir(parents=True, exist_ok=True)
+    with open(WORK / "report.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        _write_report()
+
+
+def _write_report():
     lines = [
         "# Local+Merge results. std = sample standard deviation over the seeds (n-1).",
         "# util_pct = 100 * mean(TSTR) / mean(TRTR), NOT capped at 100.",
@@ -271,7 +287,7 @@ def write_report():
                 values = [v[key] for v in r["seeds"].values()]
                 row.append(fmt(None if None in values else function(values)))
             lines.append("\t".join(row))
-    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_atomic(REPORT, "\n".join(lines) + "\n")
 
 
 def main(config_name):
@@ -310,5 +326,7 @@ def main(config_name):
 if __name__ == "__main__":
     if sys.argv[1] == "--client":
         run_client(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "--report":
+        write_report()
     else:
         main(sys.argv[1])

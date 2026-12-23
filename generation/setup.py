@@ -183,7 +183,7 @@ def _init_ctx(ctx, config):
     """
     ds_base = config["dataset"]["name"].split("/")[-1]
     stem = Path(ctx.config_file).stem
-    dataset_dir = _PROJECT_ROOT / "data" / "datasets"
+    dataset_dir = _PROJECT_ROOT / "data" / "datasets" / stem
     synthetics_dir = _PROJECT_ROOT / "data" / "synthetics"
     type_map = {"int": int, "str": str, "float": float}
     ctx.config = config

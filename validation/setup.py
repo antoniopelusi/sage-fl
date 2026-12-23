@@ -43,7 +43,7 @@ def _init_paths_and_meta(ctx):
     config = raw.get("config") or {}
 
     ds_base = config["dataset"]["name"].split("/")[-1]
-    dataset_dir = _PROJECT_ROOT / "data" / "datasets"
+    dataset_dir = _PROJECT_ROOT / "data" / "datasets" / stem
 
     type_map = {"int": int, "str": str, "float": float}
     required_fields = {

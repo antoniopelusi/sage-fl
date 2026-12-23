@@ -4,277 +4,223 @@
     "source": "hf"
   },
   "dataset": {
-    "name": "antoniopelusi/credit",
+    "name": "antoniopelusi/adult",
     "source": "hf",
     "train_split": "train",
     "train_fraction": 1,
     "test_split": "test",
     "test_fraction": 1,
     "fields": {
-      "LIMIT_BAL": {
+      "age": {
         "type": "int",
         "range": [
-          10000,
-          1000000
+          17,
+          90
         ],
         "nullable": false,
         "is_target": false
       },
-      "AGE": {
+      "fnlwgt": {
         "type": "int",
         "range": [
-          21,
-          79
+          18827,
+          1484705
         ],
         "nullable": false,
         "is_target": false
       },
-      "BILL_AMT1": {
+      "education-num": {
         "type": "int",
         "range": [
-          -154973,
-          964511
+          1,
+          16
         ],
         "nullable": false,
         "is_target": false
       },
-      "BILL_AMT2": {
-        "type": "int",
-        "range": [
-          -69777,
-          983931
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "BILL_AMT3": {
-        "type": "int",
-        "range": [
-          -157264,
-          855086
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "BILL_AMT4": {
-        "type": "int",
-        "range": [
-          -170000,
-          891586
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "BILL_AMT5": {
-        "type": "int",
-        "range": [
-          -81334,
-          927171
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "BILL_AMT6": {
-        "type": "int",
-        "range": [
-          -339603,
-          961664
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "PAY_AMT1": {
+      "capital-gain": {
         "type": "int",
         "range": [
           0,
-          493358
+          99999
         ],
         "nullable": false,
         "is_target": false
       },
-      "PAY_AMT2": {
+      "capital-loss": {
         "type": "int",
         "range": [
           0,
-          1227082
+          4356
         ],
         "nullable": false,
         "is_target": false
       },
-      "PAY_AMT3": {
+      "hours-per-week": {
         "type": "int",
         "range": [
-          0,
-          896040
+          1,
+          99
         ],
         "nullable": false,
         "is_target": false
       },
-      "PAY_AMT4": {
-        "type": "int",
-        "range": [
-          0,
-          528897
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "PAY_AMT5": {
-        "type": "int",
-        "range": [
-          0,
-          426529
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "PAY_AMT6": {
-        "type": "int",
-        "range": [
-          0,
-          528666
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "SEX": {
+      "workclass": {
         "type": "str",
         "range": [
-          "1",
-          "2"
+          "Federal-gov",
+          "Local-gov",
+          "Never-worked",
+          "Private",
+          "Self-emp-inc",
+          "Self-emp-not-inc",
+          "State-gov",
+          "Without-pay",
+          "nan"
+        ],
+        "nullable": true,
+        "is_target": false
+      },
+      "education": {
+        "type": "str",
+        "range": [
+          "10th",
+          "11th",
+          "12th",
+          "1st-4th",
+          "5th-6th",
+          "7th-8th",
+          "9th",
+          "Assoc-acdm",
+          "Assoc-voc",
+          "Bachelors",
+          "Doctorate",
+          "HS-grad",
+          "Masters",
+          "Preschool",
+          "Prof-school",
+          "Some-college"
         ],
         "nullable": false,
         "is_target": false
       },
-      "EDUCATION": {
+      "marital-status": {
         "type": "str",
         "range": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6"
+          "Divorced",
+          "Married-AF-spouse",
+          "Married-civ-spouse",
+          "Married-spouse-absent",
+          "Never-married",
+          "Separated",
+          "Widowed"
         ],
         "nullable": false,
         "is_target": false
       },
-      "MARRIAGE": {
+      "occupation": {
         "type": "str",
         "range": [
-          "0",
-          "1",
-          "2",
-          "3"
+          "Adm-clerical",
+          "Armed-Forces",
+          "Craft-repair",
+          "Exec-managerial",
+          "Farming-fishing",
+          "Handlers-cleaners",
+          "Machine-op-inspct",
+          "Other-service",
+          "Priv-house-serv",
+          "Prof-specialty",
+          "Protective-serv",
+          "Sales",
+          "Tech-support",
+          "Transport-moving",
+          "nan"
+        ],
+        "nullable": true,
+        "is_target": false
+      },
+      "relationship": {
+        "type": "str",
+        "range": [
+          "Husband",
+          "Not-in-family",
+          "Other-relative",
+          "Own-child",
+          "Unmarried",
+          "Wife"
         ],
         "nullable": false,
         "is_target": false
       },
-      "PAY_0": {
+      "race": {
         "type": "str",
         "range": [
-          "-2",
-          "-1",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8"
+          "Amer-Indian-Eskimo",
+          "Asian-Pac-Islander",
+          "Black",
+          "Other",
+          "White"
         ],
         "nullable": false,
         "is_target": false
       },
-      "PAY_2": {
+      "sex": {
         "type": "str",
         "range": [
-          "-2",
-          "-1",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8"
+          "Female",
+          "Male"
         ],
         "nullable": false,
         "is_target": false
       },
-      "PAY_3": {
+      "native-country": {
         "type": "str",
         "range": [
-          "-2",
-          "-1",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8"
+          "Cambodia",
+          "Canada",
+          "China",
+          "Columbia",
+          "Cuba",
+          "Dominican-Republic",
+          "Ecuador",
+          "El-Salvador",
+          "England",
+          "France",
+          "Germany",
+          "Greece",
+          "Guatemala",
+          "Haiti",
+          "Holand-Netherlands",
+          "Honduras",
+          "Hong",
+          "Hungary",
+          "India",
+          "Iran",
+          "Ireland",
+          "Italy",
+          "Jamaica",
+          "Japan",
+          "Laos",
+          "Mexico",
+          "Nicaragua",
+          "Outlying-US(Guam-USVI-etc)",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Portugal",
+          "Puerto-Rico",
+          "Scotland",
+          "South",
+          "Taiwan",
+          "Thailand",
+          "Trinadad&Tobago",
+          "United-States",
+          "Vietnam",
+          "Yugoslavia",
+          "nan"
         ],
-        "nullable": false,
-        "is_target": false
-      },
-      "PAY_4": {
-        "type": "str",
-        "range": [
-          "-2",
-          "-1",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8"
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "PAY_5": {
-        "type": "str",
-        "range": [
-          "-2",
-          "-1",
-          "0",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8"
-        ],
-        "nullable": false,
-        "is_target": false
-      },
-      "PAY_6": {
-        "type": "str",
-        "range": [
-          "-2",
-          "-1",
-          "0",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8"
-        ],
-        "nullable": false,
+        "nullable": true,
         "is_target": false
       },
       "target": {
@@ -307,7 +253,7 @@
   },
   "training": {
     "epochs": 5,
-    "fl": null,
+    "fl": 2,
     "sample_rate_target": 0.02,
     "max_physical_batch_size": 8,
     "lr_base": 0.0001,
