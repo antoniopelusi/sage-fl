@@ -1,0 +1,347 @@
+{
+  "model": {
+    "name": "ibm-granite/granite-3.3-8b-instruct",
+    "source": "hf"
+  },
+  "dataset": {
+    "name": "antoniopelusi/credit",
+    "source": "hf",
+    "train_split": "train",
+    "train_fraction": 1,
+    "test_split": "test",
+    "test_fraction": 1,
+    "fields": {
+      "LIMIT_BAL": {
+        "type": "int",
+        "range": [
+          10000,
+          1000000
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "AGE": {
+        "type": "int",
+        "range": [
+          21,
+          79
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "BILL_AMT1": {
+        "type": "int",
+        "range": [
+          -154973,
+          964511
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "BILL_AMT2": {
+        "type": "int",
+        "range": [
+          -69777,
+          983931
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "BILL_AMT3": {
+        "type": "int",
+        "range": [
+          -157264,
+          855086
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "BILL_AMT4": {
+        "type": "int",
+        "range": [
+          -170000,
+          891586
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "BILL_AMT5": {
+        "type": "int",
+        "range": [
+          -81334,
+          927171
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "BILL_AMT6": {
+        "type": "int",
+        "range": [
+          -339603,
+          961664
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_AMT1": {
+        "type": "int",
+        "range": [
+          0,
+          493358
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_AMT2": {
+        "type": "int",
+        "range": [
+          0,
+          1227082
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_AMT3": {
+        "type": "int",
+        "range": [
+          0,
+          896040
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_AMT4": {
+        "type": "int",
+        "range": [
+          0,
+          528897
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_AMT5": {
+        "type": "int",
+        "range": [
+          0,
+          426529
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_AMT6": {
+        "type": "int",
+        "range": [
+          0,
+          528666
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "SEX": {
+        "type": "str",
+        "range": [
+          "1",
+          "2"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "EDUCATION": {
+        "type": "str",
+        "range": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "MARRIAGE": {
+        "type": "str",
+        "range": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_0": {
+        "type": "str",
+        "range": [
+          "-2",
+          "-1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_2": {
+        "type": "str",
+        "range": [
+          "-2",
+          "-1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_3": {
+        "type": "str",
+        "range": [
+          "-2",
+          "-1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_4": {
+        "type": "str",
+        "range": [
+          "-2",
+          "-1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_5": {
+        "type": "str",
+        "range": [
+          "-2",
+          "-1",
+          "0",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "PAY_6": {
+        "type": "str",
+        "range": [
+          "-2",
+          "-1",
+          "0",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "target": {
+        "type": "str",
+        "range": [
+          "0",
+          "1"
+        ],
+        "nullable": false,
+        "is_target": true
+      }
+    }
+  },
+  "prompt": {
+    "max_categories_to_list": 10,
+    "seq_len_safety_margin": 16,
+    "system": [
+      "You are a synthetic data generator API. Output only a valid JSON object.",
+      "No thinking, no reasoning, no explanation, no text before or after.",
+      "Any output outside the JSON block is a failure."
+    ],
+    "user": "Generate exactly one synthetic record.",
+    "constraints": [
+      "Output must be strictly valid JSON.",
+      "Numeric fields must stay within the [min, max] range given in the SCHEMA.",
+      "Categorical fields with a value list in the SCHEMA must use exactly one of those values."
+    ],
+    "assistant_prefix": "```json\n",
+    "assistant_suffix": "\n```"
+  },
+  "training": {
+    "epochs": 5,
+    "fl": null,
+    "sample_rate_target": 0.02,
+    "max_physical_batch_size": 4,
+    "lr_base": 0.0001,
+    "lr_ref_batch_size": 64,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "dp": {
+    "epsilon": 10,
+    "delta_denominator_factor": 10
+  },
+  "generation": {
+    "seed": 0,
+    "num_samples": "train",
+    "inference_batch_size": 128,
+    "max_new_tokens": 1024,
+    "temperature": 1.0,
+    "top_p": 0.85,
+    "repetition_penalty": 1.0,
+    "filter_original_duplicates": false,
+    "filter_synthetic_duplicates": true,
+    "thinking": false,
+    "extra_constraints": null,
+    "few_shot": null,
+    "autofill": null,
+    "autocompletion": null
+  }
+}

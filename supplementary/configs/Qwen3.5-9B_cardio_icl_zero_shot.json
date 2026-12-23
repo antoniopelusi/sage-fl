@@ -1,0 +1,182 @@
+{
+  "model": {
+    "name": "Qwen/Qwen3.5-9B",
+    "source": "hf"
+  },
+  "dataset": {
+    "name": "antoniopelusi/cardio",
+    "source": "hf",
+    "train_split": "train",
+    "train_fraction": 1,
+    "test_split": "test",
+    "test_fraction": 1,
+    "fields": {
+      "age": {
+        "type": "int",
+        "range": [
+          10798,
+          23701
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "height": {
+        "type": "int",
+        "range": [
+          57,
+          250
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "weight": {
+        "type": "float",
+        "range": [
+          10.0,
+          200.0
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "ap_hi": {
+        "type": "int",
+        "range": [
+          -150,
+          14020
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "ap_lo": {
+        "type": "int",
+        "range": [
+          -70,
+          11000
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "gender": {
+        "type": "str",
+        "range": [
+          "1",
+          "2"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "cholesterol": {
+        "type": "str",
+        "range": [
+          "1",
+          "2",
+          "3"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "gluc": {
+        "type": "str",
+        "range": [
+          "1",
+          "2",
+          "3"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "smoke": {
+        "type": "str",
+        "range": [
+          "0",
+          "1"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "alco": {
+        "type": "str",
+        "range": [
+          "0",
+          "1"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "active": {
+        "type": "str",
+        "range": [
+          "0",
+          "1"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "target": {
+        "type": "str",
+        "range": [
+          "0",
+          "1"
+        ],
+        "nullable": false,
+        "is_target": true
+      }
+    }
+  },
+  "prompt": {
+    "max_categories_to_list": 10,
+    "seq_len_safety_margin": 16,
+    "system": [
+      "You are a synthetic data generator API. Output only a valid JSON object.",
+      "No thinking, no reasoning, no explanation, no text before or after.",
+      "Any output outside the JSON block is a failure."
+    ],
+    "user": "Generate exactly one synthetic record.",
+    "constraints": [
+      "Output must be strictly valid JSON.",
+      "Numeric fields must stay within the [min, max] range given in the SCHEMA.",
+      "Categorical fields with a value list in the SCHEMA must use exactly one of those values."
+    ],
+    "assistant_prefix": "```json\n",
+    "assistant_suffix": "\n```"
+  },
+  "training": {
+    "epochs": 0,
+    "fl": null,
+    "sample_rate_target": 0.02,
+    "max_physical_batch_size": 4,
+    "lr_base": 0.0001,
+    "lr_ref_batch_size": 64,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "dp": {
+    "epsilon": null,
+    "delta_denominator_factor": 10
+  },
+  "generation": {
+    "seed": 0,
+    "num_samples": "train",
+    "inference_batch_size": 128,
+    "max_new_tokens": 1024,
+    "temperature": 1.0,
+    "top_p": 0.85,
+    "repetition_penalty": 1.0,
+    "filter_original_duplicates": false,
+    "filter_synthetic_duplicates": true,
+    "thinking": false,
+    "extra_constraints": null,
+    "few_shot": null,
+    "autofill": null,
+    "autocompletion": null
+  }
+}

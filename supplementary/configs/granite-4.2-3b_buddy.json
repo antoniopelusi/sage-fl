@@ -1,0 +1,246 @@
+{
+  "model": {
+    "name": "ibm-granite/granite-4.2-3b",
+    "source": "hf"
+  },
+  "dataset": {
+    "name": "antoniopelusi/buddy",
+    "source": "hf",
+    "train_split": "train",
+    "train_fraction": 1,
+    "test_split": "test",
+    "test_fraction": 1,
+    "fields": {
+      "num_0": {
+        "type": "int",
+        "range": [
+          865900800,
+          1552780800
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "num_1": {
+        "type": "int",
+        "range": [
+          1424628360,
+          1557600240
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "num_2": {
+        "type": "float",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "num_3": {
+        "type": "float",
+        "range": [
+          5.0,
+          50.0
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "cat_0": {
+        "type": "str",
+        "range": [
+          "0",
+          "1",
+          "2"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "cat_1": {
+        "type": "str",
+        "range": [
+          "Agouti",
+          "Apricot",
+          "Black",
+          "Black Brindle",
+          "Black Smoke",
+          "Black Tabby",
+          "Black Tiger",
+          "Blue",
+          "Blue Cream",
+          "Blue Merle",
+          "Blue Point",
+          "Blue Smoke",
+          "Blue Tabby",
+          "Blue Tick",
+          "Blue Tiger",
+          "Brown",
+          "Brown Brindle",
+          "Brown Merle",
+          "Brown Tabby",
+          "Brown Tiger",
+          "Buff",
+          "Calico",
+          "Calico Point",
+          "Chocolate",
+          "Chocolate Point",
+          "Cream",
+          "Cream Tabby",
+          "Fawn",
+          "Flame Point",
+          "Gold",
+          "Gray",
+          "Gray Tabby",
+          "Green",
+          "Lilac Point",
+          "Liver",
+          "Liver Tick",
+          "Lynx Point",
+          "Orange",
+          "Orange Tabby",
+          "Pink",
+          "Red",
+          "Red Merle",
+          "Red Tick",
+          "Sable",
+          "Seal Point",
+          "Silver",
+          "Silver Lynx Point",
+          "Silver Tabby",
+          "Tan",
+          "Torbie",
+          "Tortie",
+          "Tortie Point",
+          "Tricolor",
+          "White",
+          "Yellow",
+          "Yellow Brindle"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "cat_2": {
+        "type": "str",
+        "range": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "cat_3": {
+        "type": "str",
+        "range": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "cat_4": {
+        "type": "str",
+        "range": [
+          "0",
+          "1",
+          "2",
+          "4"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "target": {
+        "type": "str",
+        "range": [
+          "0",
+          "1",
+          "2"
+        ],
+        "nullable": false,
+        "is_target": true
+      }
+    }
+  },
+  "prompt": {
+    "max_categories_to_list": 10,
+    "seq_len_safety_margin": 16,
+    "system": [
+      "You are a synthetic data generator API. Output only a valid JSON object.",
+      "No thinking, no reasoning, no explanation, no text before or after.",
+      "Any output outside the JSON block is a failure."
+    ],
+    "user": "Generate exactly one synthetic record.",
+    "constraints": [
+      "Output must be strictly valid JSON.",
+      "Numeric fields must stay within the [min, max] range given in the SCHEMA.",
+      "Categorical fields with a value list in the SCHEMA must use exactly one of those values."
+    ],
+    "assistant_prefix": "```json\n",
+    "assistant_suffix": "\n```"
+  },
+  "training": {
+    "epochs": 5,
+    "fl": null,
+    "sample_rate_target": 0.02,
+    "max_physical_batch_size": 8,
+    "lr_base": 0.0001,
+    "lr_ref_batch_size": 64,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "dp": {
+    "epsilon": null,
+    "delta_denominator_factor": 10
+  },
+  "generation": {
+    "seed": 0,
+    "num_samples": "train",
+    "inference_batch_size": 256,
+    "max_new_tokens": 1024,
+    "temperature": 1.0,
+    "top_p": 0.85,
+    "repetition_penalty": 1.0,
+    "filter_original_duplicates": false,
+    "filter_synthetic_duplicates": true,
+    "thinking": false,
+    "extra_constraints": null,
+    "few_shot": null,
+    "autofill": null,
+    "autocompletion": null
+  }
+}

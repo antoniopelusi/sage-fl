@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: 'SAGE: Schema-Aware Generation Engine'
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Antonio
+    family-names: Pelusi
+    email: antoniopelusi2000@gmail.com
+    orcid: 'https://orcid.org/0009-0006-0807-4364'
+repository-code: 'https://github.com/antoniopelusi/sage'
+abstract: >-
+  Differentially private synthetic tabular data, generated
+  and evaluated end to end: fine-tune an LLM with LoRA
+  (optionally with DP), generate records as JSON, and
+  evaluate fidelity, utility and privacy.
+keywords:
+  - synthetic data
+  - tabular data
+  - differential privacy
+  - large language models
+license: Apache-2.0
+version: 1.0.0
+date-released: '2026'

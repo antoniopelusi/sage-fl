@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- Copyright 2026 Antonio Pelusi
+     SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>SAGE</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z" /></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24">
+        <path
+          d="M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6 0 2.97-2.17 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93 0-4.42-3.58-8-8-8zm-6 8c0-1.65.67-3.15 1.76-4.24L6.34 7.34C4.9 8.79 4 10.79 4 13c0 4.08 3.05 7.44 7 7.93v-2.02c-2.83-.48-5-2.94-5-5.91z"
+        />
+      </symbol>
+      <symbol id="i-save" viewBox="0 0 24 24">
+        <path
+          d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"
+        />
+      </symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path
+          d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+        />
+      </symbol>
+    </svg>
+
+    <header class="sg-header">
+      <div class="sg-header-inner">
+        <div class="sg-brand">
+          <img class="sg-logo" src="assets/logo.svg" alt="SAGE" />
+          <span class="sg-title-text">SAGE</span>
+        </div>
+        <div class="sg-space"></div>
+        <div class="sg-status-wrap sg-mode-idle" id="status-wrap">
+          <div class="sg-status">
+            <span class="sg-status-text" id="status-text">Idle</span>
+            <div class="sg-dot sg-dot-idle" id="status-dot"></div>
+          </div>
+          <button class="sg-btn sg-action sg-stop" id="stop-button" type="button">
+            <svg class="sg-icon"><use href="#i-stop" /></svg>
+            <span class="sg-btn-text">Stop</span>
+          </button>
+          <button class="sg-btn sg-action sg-restart" id="restart-button" type="button">
+            <svg class="sg-icon"><use href="#i-restart" /></svg>
+            <span class="sg-btn-text">Restart</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="sg-main" id="main">
+      <section class="sg-card sg-intro" aria-label="About this demo">
+        <div class="sg-section-title">About</div>
+        <div class="sg-intro-body">
+          <p class="sg-intro-lead">
+            <strong>SAGE</strong> (Schema-Aware Generation Engine):
+            differentially private synthetic tabular data, generated and
+            evaluated end to end.
+          </p>
+          <p class="sg-intro-text">
+            SAGE fine-tunes an instruction-tuned LLM with LoRA on a real
+            tabular dataset, optionally under differential privacy with the
+            Opacus RDP accountant and a configurable privacy budget. The model
+            then generates new records as JSON, and the synthetic output is
+            evaluated for fidelity, utility and privacy.
+          </p>
+          <div class="sg-flowline" aria-hidden="true">
+            <span>fine-tune</span><span class="sg-flowline-arrow">&rarr;</span
+            ><span>generate</span><span class="sg-flowline-arrow">&rarr;</span
+            ><span>evaluate</span>
+          </div>
+        </div>
+        <div class="sg-notice">
+          <span class="sg-notice-tag">Simulation</span>
+          <span class="sg-notice-text">
+            The run below is a recorded simulation of how SAGE works: nothing
+            is executed in your browser. For the code, the full documentation
+            and to run it yourself, visit the official repository.
+          </span>
+          <a
+            class="sg-btn sg-link"
+            href="https://github.com/antoniopelusi/sage"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="sg-icon" viewBox="0 0 16 16">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            <span class="sg-btn-text">View on GitHub</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="sg-card">
+        <div class="sg-section-title">Config</div>
+        <div class="sg-config-bar">
+          <div class="sg-guard sg-guard-grow">
+            <div class="sg-field sg-select" aria-disabled="true">
+              <span class="sg-select-label">Select config</span>
+              <span class="sg-select-value">demo.json</span>
+              <svg class="sg-icon sg-select-arrow"><use href="#i-drop" /></svg>
+            </div>
+          </div>
+          <div class="sg-guard">
+            <button class="sg-btn" type="button" disabled>
+              <svg class="sg-icon"><use href="#i-save" /></svg>
+              <span class="sg-btn-text">Save</span>
+            </button>
+          </div>
+        </div>
+        <div class="sg-editor-wrap">
+          <div class="sg-field sg-editor" id="editor">
+            <div class="sg-gutter"><div id="editor-lines"></div></div>
+            <div class="sg-highlight"><div id="editor-code"></div></div>
+            <textarea
+              id="editor-input"
+              spellcheck="false"
+              readonly
+              placeholder="Write or paste a config JSON"
+            ></textarea>
+          </div>
+        </div>
+        <div class="sg-guard sg-run-wrap" id="run-guard">
+          <button class="sg-btn sg-run" id="run-button" type="button">
+            <svg class="sg-icon"><use href="#i-play" /></svg>
+            <span class="sg-btn-text">Run</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="sg-card" id="pipeline-card">
+        <div class="sg-section-title">Pipeline</div>
+        <div class="sg-pipe" id="pipe"></div>
+        <div class="sg-log sg-hidden" id="log" tabindex="0">
+          <div class="sg-log-scroll" id="log-scroll">
+            <div class="sg-log-content" id="log-content"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sg-card" id="results-card">
+        <div class="sg-section-title">Results</div>
+        <div class="sg-results" id="results"></div>
+      </section>
+    </main>
+
+    <footer class="sg-footer">
+      &copy;
+      <a
+        href="https://antoniopelusi.github.io"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Antonio Pelusi</a
+      >
+    </footer>
+
+    <div class="sg-overlay" id="dialog">
+      <div class="sg-card sg-dialog" role="dialog" aria-modal="true">
+        <div class="sg-section-title sg-warn">Run in progress</div>
+        <div class="sg-muted" id="dialog-text"></div>
+        <div class="sg-actions">
+          <button class="sg-btn sg-btn-ok" id="dialog-ok" type="button">
+            <svg class="sg-icon"><use href="#i-check" /></svg>
+            <span class="sg-btn-text">OK</span>
+          </button>
+          <button class="sg-btn sg-btn-cancel" id="dialog-cancel" type="button">
+            <svg class="sg-icon"><use href="#i-close" /></svg>
+            <span class="sg-btn-text">Cancel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="mock.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

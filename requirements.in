@@ -1,0 +1,16 @@
+datasets
+matplotlib
+nicegui
+numpy
+opacus
+pandas
+peft
+readi-privacy
+reportlab
+ruff
+scikit-learn
+seaborn
+svglib
+torch
+tqdm
+transformers

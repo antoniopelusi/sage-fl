@@ -1,0 +1,293 @@
+{
+  "model": {
+    "name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "source": "hf"
+  },
+  "dataset": {
+    "name": "antoniopelusi/adult",
+    "source": "hf",
+    "train_split": "train",
+    "train_fraction": 1,
+    "test_split": "test",
+    "test_fraction": 1,
+    "fields": {
+      "age": {
+        "type": "int",
+        "range": [
+          17,
+          90
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "fnlwgt": {
+        "type": "int",
+        "range": [
+          18827,
+          1484705
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "education-num": {
+        "type": "int",
+        "range": [
+          1,
+          16
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "capital-gain": {
+        "type": "int",
+        "range": [
+          0,
+          99999
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "capital-loss": {
+        "type": "int",
+        "range": [
+          0,
+          4356
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "hours-per-week": {
+        "type": "int",
+        "range": [
+          1,
+          99
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "workclass": {
+        "type": "str",
+        "range": [
+          "Federal-gov",
+          "Local-gov",
+          "Never-worked",
+          "Private",
+          "Self-emp-inc",
+          "Self-emp-not-inc",
+          "State-gov",
+          "Without-pay",
+          "nan"
+        ],
+        "nullable": true,
+        "is_target": false
+      },
+      "education": {
+        "type": "str",
+        "range": [
+          "10th",
+          "11th",
+          "12th",
+          "1st-4th",
+          "5th-6th",
+          "7th-8th",
+          "9th",
+          "Assoc-acdm",
+          "Assoc-voc",
+          "Bachelors",
+          "Doctorate",
+          "HS-grad",
+          "Masters",
+          "Preschool",
+          "Prof-school",
+          "Some-college"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "marital-status": {
+        "type": "str",
+        "range": [
+          "Divorced",
+          "Married-AF-spouse",
+          "Married-civ-spouse",
+          "Married-spouse-absent",
+          "Never-married",
+          "Separated",
+          "Widowed"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "occupation": {
+        "type": "str",
+        "range": [
+          "Adm-clerical",
+          "Armed-Forces",
+          "Craft-repair",
+          "Exec-managerial",
+          "Farming-fishing",
+          "Handlers-cleaners",
+          "Machine-op-inspct",
+          "Other-service",
+          "Priv-house-serv",
+          "Prof-specialty",
+          "Protective-serv",
+          "Sales",
+          "Tech-support",
+          "Transport-moving",
+          "nan"
+        ],
+        "nullable": true,
+        "is_target": false
+      },
+      "relationship": {
+        "type": "str",
+        "range": [
+          "Husband",
+          "Not-in-family",
+          "Other-relative",
+          "Own-child",
+          "Unmarried",
+          "Wife"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "race": {
+        "type": "str",
+        "range": [
+          "Amer-Indian-Eskimo",
+          "Asian-Pac-Islander",
+          "Black",
+          "Other",
+          "White"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "sex": {
+        "type": "str",
+        "range": [
+          "Female",
+          "Male"
+        ],
+        "nullable": false,
+        "is_target": false
+      },
+      "native-country": {
+        "type": "str",
+        "range": [
+          "Cambodia",
+          "Canada",
+          "China",
+          "Columbia",
+          "Cuba",
+          "Dominican-Republic",
+          "Ecuador",
+          "El-Salvador",
+          "England",
+          "France",
+          "Germany",
+          "Greece",
+          "Guatemala",
+          "Haiti",
+          "Holand-Netherlands",
+          "Honduras",
+          "Hong",
+          "Hungary",
+          "India",
+          "Iran",
+          "Ireland",
+          "Italy",
+          "Jamaica",
+          "Japan",
+          "Laos",
+          "Mexico",
+          "Nicaragua",
+          "Outlying-US(Guam-USVI-etc)",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Portugal",
+          "Puerto-Rico",
+          "Scotland",
+          "South",
+          "Taiwan",
+          "Thailand",
+          "Trinadad&Tobago",
+          "United-States",
+          "Vietnam",
+          "Yugoslavia",
+          "nan"
+        ],
+        "nullable": true,
+        "is_target": false
+      },
+      "target": {
+        "type": "str",
+        "range": [
+          "0",
+          "1"
+        ],
+        "nullable": false,
+        "is_target": true
+      }
+    }
+  },
+  "prompt": {
+    "max_categories_to_list": 10,
+    "seq_len_safety_margin": 16,
+    "system": [
+      "You are a synthetic data generator API. Output only a valid JSON object.",
+      "No thinking, no reasoning, no explanation, no text before or after.",
+      "Any output outside the JSON block is a failure."
+    ],
+    "user": "Generate exactly one synthetic record.",
+    "constraints": [
+      "Output must be strictly valid JSON.",
+      "Numeric fields must stay within the [min, max] range given in the SCHEMA.",
+      "Categorical fields with a value list in the SCHEMA must use exactly one of those values."
+    ],
+    "assistant_prefix": "```json\n",
+    "assistant_suffix": "\n```"
+  },
+  "training": {
+    "epochs": 5,
+    "fl": null,
+    "sample_rate_target": 0.02,
+    "max_physical_batch_size": 16,
+    "lr_base": 0.0001,
+    "lr_ref_batch_size": 64,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "dp": {
+    "epsilon": 3,
+    "delta_denominator_factor": 10
+  },
+  "generation": {
+    "seed": 0,
+    "num_samples": "train",
+    "inference_batch_size": 512,
+    "max_new_tokens": 1024,
+    "temperature": 1.0,
+    "top_p": 0.85,
+    "repetition_penalty": 1.0,
+    "filter_original_duplicates": false,
+    "filter_synthetic_duplicates": true,
+    "thinking": false,
+    "extra_constraints": null,
+    "few_shot": null,
+    "autofill": null,
+    "autocompletion": null
+  }
+}
