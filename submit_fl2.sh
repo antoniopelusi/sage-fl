@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Submit one LSF job per Local+Merge config that has no result yet.
-# Usage: bash submit_all.sh            all configs in configs/fl2+* and fl3+*
-#        bash submit_all.sh NAME...    only these config names (without .json)
+# Submit one LSF job per Local+Merge config (fl2) that has no result yet.
+# Usage: bash submit_fl2.sh            all configs in configs/fl2+*
+#        bash submit_fl2.sh NAME...    only these config names (without .json)
 cd "$(dirname "$0")" || exit 1
 
 if [ $# -gt 0 ]; then
     names=("$@")
 else
     names=()
-    for f in configs/fl[23]+*.json; do
+    for f in configs/fl2+*.json; do
         names+=("$(basename "$f" .json)")
     done
 fi
