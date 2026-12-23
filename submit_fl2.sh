@@ -21,7 +21,7 @@ for CONFIG in "${names[@]}"; do
         continue
     fi
     rm -f "log/$CONFIG.log"
-    bsub -gpu num=1:mode=exclusive_process:gmodel=NVIDIAH10080GBHBM3 \
+    bsub -gpu num=1:mode=exclusive_process:gmodel=NVIDIAA100_SXM4_80GB \
         -R "rusage[cpu=1,mem=64GB,ngpus=1]" \
         -J "$CONFIG" -o "log/$CONFIG.log" -e "log/$CONFIG.log" \
         bash sage.sh "$CONFIG.json" && submitted=$((submitted + 1))
