@@ -65,6 +65,7 @@ class Generation:
         self.model = None
         self.tokenizer = None
         self.train_records = []
+        self.previous_records = []
         self.test_records = []
         self.field_stats = {}
         self.user_prompt = ""

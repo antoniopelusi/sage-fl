@@ -55,8 +55,7 @@ elif [ "$GUI" -eq 1 ]; then
 elif [ "$DEMO" -eq 1 ]; then
     "$PYTHON" -m demo
 elif [ -n "$CONFIG_FILE" ]; then
-    "$PYTHON" generation.py "$CONFIG_FILE"
-    "$PYTHON" validation.py "$CONFIG_FILE"
+    "$PYTHON" localmerge.py "$CONFIG_FILE"
 else
     echo "$USAGE"
     exit 1

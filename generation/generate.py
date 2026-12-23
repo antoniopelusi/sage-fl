@@ -49,7 +49,7 @@ def _generate_records(ctx):
     ctx.model.eval()
     synt_records, discarded = [], []
     config_snapshot = copy.deepcopy(ctx.config)
-    seen_signatures = set()
+    seen_signatures = {_record_signature(ctx, r) for r in ctx.previous_records}
     train_signatures = {_record_signature(ctx, r) for r in ctx.train_records}
     device = next(ctx.model.parameters()).device
     target = ctx.num_samples
